@@ -29,10 +29,10 @@ jobs:
           python-version: "3.15"
 
       - name: Instalar librerías
-        run: pip install -r ____
+        run: pip install -r requirements.txt
 
       - name: Ejecutar el pipeline
-        run: python ____
+        run: python main.py
 
       - name: Mostrar el log
         if: always()
