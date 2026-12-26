@@ -1,0 +1,39 @@
+name: Pipeline ETL
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  etl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      API_TOKEN: ${{ secrets.API_TOKEN }}
+      DB_HOST: ${{ secrets.DB_HOST }}
+      DB_PORT: ${{ secrets.DB_PORT }}
+      DB_NAME: ${{ secrets.DB_NAME }}
+      DB_USER: ${{ secrets.DB_USER }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD}}
+    steps:
+      - name: Traer el código
+        uses: actions/checkout@v7
+
+      - name: Instalar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+
+      - name: Instalar librerías
+        run: pip install -r ____
+
+      - name: Ejecutar el pipeline
+        run: python ____
+
+      - name: Mostrar el log
+        if: always()
+        run: cat pipeline.log
